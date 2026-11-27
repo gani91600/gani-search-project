@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GANI Search Results</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="results-container">
+
+        <header class="results-header">
+
+            <a href="index.html" class="results-logo">
+                <span class="blue">G</span><span class="red">A</span><span class="yellow">N</span><span class="green">I</span>
+            </a>
+
+            <form id="resultsSearchForm">
+
+                <input
+                    type="text"
+                    id="resultsSearchInput"
+                    placeholder="Search anything..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </header>
+
+        <main class="results-main">
+
+            <p id="search-info"></p>
+
+            <div id="search-results"></div>
+
+        </main>
+
+    </div>
+
+    <script src="results.js"></script>
+
+</body>
+</html>

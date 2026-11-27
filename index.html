@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GANI Search</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <nav class="navbar">
+            <div class="brand">GANI<span>Search</span></div>
+
+            <div class="nav-links">
+                <a href="#">About</a>
+                <a href="#">Settings</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+
+            <h1 class="logo">
+                <span class="blue">G</span>
+                <span class="red">A</span>
+                <span class="yellow">N</span>
+                <span class="green">I</span>
+            </h1>
+
+            <p class="tagline">Explore the world. Search anything.</p>
+
+            <form id="searchForm">
+
+                <div class="search-box">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search anything..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">Search</button>
+
+                </div>
+
+            </form>
+
+            <div class="buttons">
+                <button onclick="searchGoogle()">Google Search</button>
+                <button onclick="feelingLucky()">I'm Feeling Lucky</button>
+            </div>
+
+            <p class="footer-text">Powered by curiosity 🚀</p>
+
+        </main>
+
+        <footer>
+            <p>© 2026 GANI Search | Built by Ganesh</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
