@@ -4,17 +4,32 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  deploy:
+    runs-on: self-hosted
 
     steps:
-      - name: Checkout Code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: Verify Project Files
-        run: ls -l
+      - name: Build Docker image
+        run: docker build -t gani-search:latest .
 
-      - name: Build Docker Image
-        run: docker build -t gani-search:v1 .
+      - name: Stop and remove old container
+        run: docker rm -f gani-search-container || true
+
+      - name: Deploy new container
+        run: |
+          docker run -d \
+            --name gani-search-container \
+            --restart unless-stopped \
+            -p 8080:80 \
+            gani-search:latest
+
+      - name: Verify deployment
+        run: |
+          sleep 5
+          docker ps
+          curl -f http://localhost:8080
